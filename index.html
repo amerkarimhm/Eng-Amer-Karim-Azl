@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عزل مائي · حاسبة العزل المائي — Eng Amer Karim</title>
+<meta name="description" content="حاسبة عزل مائي: مساحة العزل مع الوزرات والتفاصيل، مساحة اللفائف بالتراكب، عدد اللفات، لترات البرايمر، وزن اللفات، وطبقة الحماية. Eng Amer Karim">
+<meta name="author" content="Eng Amer Karim">
+<meta property="og:title" content="عزل مائي · حاسبة العزل المائي — Eng Amer Karim">
+<meta property="og:description" content="المساحة والوزرة — واللفائف والبرايمر.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://amerkarimhm.github.io/Eng-Amer-Karim-Azl-Ma/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Mathematics",
+    "Chemistry",
+    "Engineering calculations",
+    "Educational technology",
+    "3D graphics (three.js)"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#0c1014;--bg2:#121a21;--card:#16202a;--card2:#1b2833;--line:#273540;
+  --txt:#e9f0f4;--mut:#8fa3b0;--grn:#57c98b;--grn2:#8ff0b8;--amb:#f0b429;--red:#ef5b5b;--blu:#6aa9ff;
+  --r:16px;--sh:0 12px 30px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 560px at 72% -10%,#182530 0%,var(--bg) 55%) fixed;color:var(--txt);
+  font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.35;margin:0 0 .5em}
+a{color:var(--grn2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);background:rgba(12,16,20,.88);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+.badge{border:1px solid var(--grn);color:var(--grn2);border-radius:999px;padding:1px 9px;font-size:.74rem;letter-spacing:.5px;font-weight:700}
+.nav ul{display:flex;gap:16px;list-style:none;margin:0;padding:0;font-size:.92rem;flex-wrap:wrap}
+.nav ul a{color:var(--mut)}.nav ul a:hover{color:var(--txt);text-decoration:none}
+.snd{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;cursor:pointer}
+.snd[aria-pressed="true"]{color:var(--grn2);border-color:var(--grn)}
+.hero{padding:36px 0 8px}
+.hero .inner{display:grid;grid-template-columns:1.02fr .98fr;gap:32px;align-items:center}
+.kicker{color:var(--grn2);font-size:.85rem;letter-spacing:.6px;margin-bottom:6px}
+h1{font-size:clamp(1.65rem,3.3vw,2.5rem)}
+.lead{color:var(--mut);font-size:1.01rem;max-width:52ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:4px 11px;font-size:.8rem}
+.scene{position:relative;height:330px;width:100%;max-width:470px;margin-inline:auto;border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(180deg,#16222c,#0e161c 70%);overflow:hidden;box-shadow:var(--sh)}
+.scene svg{display:block;width:100%;height:100%}
+.cap{position:absolute;top:10px;right:12px;text-align:right;font-size:.7rem;color:var(--mut);line-height:1.5;pointer-events:none}
+.cap b{display:block;color:#dbe9f1;font-size:.78rem}
+.sbadge{position:absolute;left:12px;top:12px;background:rgba(87,201,139,.14);border:1px solid rgba(87,201,139,.45);color:#9ff0c4;
+  border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:700;direction:rtl}
+.sbadge.warn{background:rgba(239,91,91,.15);border-color:rgba(239,91,91,.5);color:#ffb4b4}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.calc{margin:24px 0 38px;padding:22px}
+.calc h2{font-size:1.2rem;margin-bottom:12px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.presets button{border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer;transition:.18s}
+.presets button:hover{border-color:var(--grn);color:var(--grn2)}
+.presets button.cmp{border-style:dashed;opacity:.8}
+.presets button.on{background:rgba(87,201,139,.15);border-color:var(--grn);color:var(--grn2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px 22px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-size:.88rem;color:var(--mut)}
+.f .row{display:flex;align-items:center;gap:10px}
+.f input[type=number],.f select{background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;width:100%}
+.f input[type=range]{width:100%;accent-color:var(--grn)}
+.f .val{min-width:92px;text-align:left;font-weight:700;color:var(--grn2);direction:ltr}
+.hint{font-size:.76rem;color:#728896}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px}
+.kpi .k{font-size:.77rem;color:var(--mut)}
+.kpi .v{font-size:1.2rem;font-weight:800;color:var(--grn2);margin-top:2px}
+.kpi .u{font-size:.74rem;color:var(--mut);font-weight:400}
+.kpi.hero-k{border-color:rgba(240,180,41,.55);background:rgba(240,180,41,.08)}
+.kpi.hero-k .v{color:var(--amb)}
+.note{margin-top:14px;border-right:3px solid var(--grn);background:rgba(87,201,139,.07);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.88rem;color:#cfe0e9}
+.note.warn{border-color:var(--red);background:rgba(239,91,91,.09);color:#ffc9c9}
+section.blk{padding:32px 0;border-top:1px solid var(--line)}
+section.blk h2{font-size:1.28rem}
+.muted{color:var(--mut)}
+table.dt{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}
+table.dt th,table.dt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.dt th{color:var(--mut);font-size:.8rem}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:11px}
+.steps li{counter-increment:s;position:relative;padding-right:44px;font-size:.93rem;color:#cfdde6}
+.steps li::before{content:counter(s);position:absolute;right:0;top:2px;width:28px;height:28px;border-radius:50%;background:rgba(87,201,139,.14);
+  border:1px solid var(--grn);color:var(--grn2);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--mut);font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;margin-top:18px;font-size:.86rem;color:var(--mut)}
+.finner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+@media(max-width:900px){
+  .hero .inner{grid-template-columns:1fr;gap:20px}
+  .scene{height:310px;width:100%;max-width:430px;margin-inline:auto}
+  .cap{display:none}
+  .nav ul{display:none}
+  .grid{grid-template-columns:1fr}
+  .res{grid-template-columns:1fr 1fr}
+  .calc{padding:16px}
+}
+@media(max-width:420px){.res{grid-template-columns:1fr}}
+
+.scene .wv{animation:pulse 2.4s ease-out infinite}
+.scene .wv.b{animation-delay:.8s}.scene .wv.c{animation-delay:1.6s}
+@keyframes pulse{0%{opacity:.15;transform:scale(.92)}45%{opacity:.85}100%{opacity:0;transform:scale(1.12)}}
+.scene svg .wv{transform-origin:60px 150px}
+.chart{width:100%;height:auto;display:block;margin-top:10px}
+.chart text{font-size:9px;fill:#8fa3b0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">Eng Amer Karim</div>
+    <ul>
+      <li><a href="#calc">الحاسبة</a></li>
+      <li><a href="#det">الكميات</a></li>
+      <li><a href="#method">طريقة الحساب</a></li>
+      <li><a href="#faq">أسئلة شائعة</a></li>
+      <li><a href="docs.html">التوثيق</a></li>
+    </ul>
+    <button class="snd" id="sndBtn" aria-pressed="false" type="button">الصوت: مقفول</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="inner">
+      <div>
+        <div class="kicker">تشطيب · عزل</div>
+        <h1>عزل مائي — حاسبة العزل للأسطح والحمامات</h1>
+        <p class="lead">اكتب مساحة السطح ومحيطه وارتفاع الوزرة، والحاسبة تطلع مساحة العزل الكلية مع التفاصيل، ومساحة اللفائف بالتراكب، وعدد اللفات، ولترات البرايمر، ووزن اللفات، وحجم طبقة الحماية.</p>
+        <div class="chips">
+          <span class="chip">مساحة العزل</span>
+          <span class="chip">اللفائف والتراكب</span>
+          <span class="chip">البرايمر</span>
+          <span class="chip">طبقة الحماية</span>
+        </div>
+      </div>
+
+      <div class="scene" id="scene" aria-label="مقطع في سطح بطبقات العزل والوزرة">
+        <svg id="svg" viewBox="0 0 460 320" preserveAspectRatio="xMidYMid meet" role="img">
+          <defs>
+            <linearGradient id="gSky12" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#101a22"/><stop offset="1" stop-color="#0c1218"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="460" height="320" fill="url(#gSky12)"/>
+          <g id="gBuild2"></g>
+          <g id="gLayers"></g>
+          <g id="gDims"></g>
+          <g id="gLabels"></g>
+        </svg>
+        <div class="cap"><b>مقطع</b>الطبقات مكبّرة للتوضيح</div>
+        <div class="sbadge" id="sbadge">—</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel calc" id="calc">
+    <h2>بيانات السطح</h2>
+    <div class="presets" id="presets">
+      <button type="button" data-p="bath">حمام ٦ م²</button>
+      <button type="button" data-p="roof">سطح ١٠٠ م²</button>
+      <button type="button" data-p="bigroof">سطح ٢٠٠ م²</button>
+      <button type="button" data-p="tank">خزان أرضي ٥٠ م²</button>
+    </div>
+
+    <div class="grid">
+      <div class="f">
+        <label for="area">مساحة السطح — م²</label>
+        <div class="row"><input type="range" id="area" min="3" max="600" step="1" value="100"><input type="number" id="areaN" min="3" max="600" step="1" value="100"><span class="val" id="areaV">١٠٠</span></div>
+      </div>
+      <div class="f">
+        <label for="per">محيط السطح — م</label>
+        <div class="row"><input type="range" id="per" min="4" max="200" step="1" value="40"><input type="number" id="perN" min="4" max="200" step="1" value="40"><span class="val" id="perV">٤٠</span></div>
+        <span class="hint">محيط الحوائط اللي الوزرة بتطلع عليها.</span>
+      </div>
+
+      <div class="f">
+        <label for="up">ارتفاع الوزرة — م</label>
+        <div class="row"><input type="range" id="up" min="0.1" max="0.6" step="0.05" value="0.25"><input type="number" id="upN" min="0.1" max="0.6" step="0.05" value="0.25"><span class="val" id="upV">٠٫٢٥</span></div>
+        <span class="hint">الحد الأدنى ٢٥ سم على السطح.</span>
+      </div>
+      <div class="f">
+        <label for="det">التفاصيل والزوايا — ٪</label>
+        <div class="row"><input type="range" id="det" min="0" max="30" step="1" value="10"><input type="number" id="detN" min="0" max="30" step="1" value="10"><span class="val" id="detV">١٠٪</span></div>
+        <span class="hint">زوايا ومواسير ومداخل صرف.</span>
+      </div>
+
+      <div class="f">
+        <label for="ov">التراكب بين اللفائف — ٪</label>
+        <div class="row"><input type="range" id="ov" min="5" max="25" step="1" value="10"><input type="number" id="ovN" min="5" max="25" step="1" value="10"><span class="val" id="ovV">١٠٪</span></div>
+      </div>
+      <div class="f">
+        <label for="roll">مساحة اللفة — م²</label>
+        <div class="row"><input type="range" id="roll" min="5" max="20" step="1" value="10"><input type="number" id="rollN" min="5" max="20" step="1" value="10"><span class="val" id="rollV">١٠</span></div>
+      </div>
+
+      <div class="f">
+        <label for="pri">البرايمر — لتر/م²</label>
+        <div class="row"><input type="range" id="pri" min="0.1" max="0.5" step="0.05" value="0.2"><input type="number" id="priN" min="0.1" max="0.5" step="0.05" value="0.2"><span class="val" id="priV">٠٫٢٠</span></div>
+      </div>
+      <div class="f">
+        <label for="rollw">وزن اللفة — كجم</label>
+        <div class="row"><input type="range" id="rollw" min="15" max="60" step="1" value="40"><input type="number" id="rollwN" min="15" max="60" step="1" value="40"><span class="val" id="rollwV">٤٠</span></div>
+      </div>
+
+      <div class="f">
+        <label for="prot">سماكة طبقة الحماية — سم</label>
+        <div class="row"><input type="range" id="prot" min="2" max="10" step="0.5" value="5"><input type="number" id="protN" min="2" max="10" step="0.5" value="5"><span class="val" id="protV">٥٫٠</span></div>
+        <span class="hint">خرسانة أو رمل فوق العزل لحمايته من الشمس.</span>
+      </div>
+    </div>
+
+    <div class="res" id="res">
+      <div class="kpi hero-k"><div class="k">مساحة العزل الكلية</div><div class="v" id="oA">—<span class="u"> م²</span></div></div>
+      <div class="kpi"><div class="k">مساحة اللفائف بالتراكب</div><div class="v" id="oAm">—<span class="u"> م²</span></div></div>
+      <div class="kpi"><div class="k">عدد اللفات</div><div class="v" id="oRolls">—<span class="u"> لفة</span></div></div>
+      <div class="kpi"><div class="k">البرايمر</div><div class="v" id="oPri">—<span class="u"> لتر</span></div></div>
+      <div class="kpi"><div class="k">وزن اللفات</div><div class="v" id="oW">—<span class="u"> كجم</span></div></div>
+      <div class="kpi"><div class="k">مساحة الوزرة</div><div class="v" id="oUp">—<span class="u"> م²</span></div></div>
+      <div class="kpi"><div class="k">طبقة الحماية</div><div class="v" id="oProt">—<span class="u"> م³</span></div></div>
+      <div class="kpi"><div class="k">الحالة</div><div class="v" id="oState">—</div></div>
+    </div>
+    <div class="note" id="note">الحساب على مساحة السطح + مساحة الوزرة + التفاصيل، ومساحة اللفائف = مساحة العزل × (١ + التراكب). الطبقات والتسليح ومناسيب الصرف بتتراجع مع تفاصيل المشروع.</div>
+  </section>
+
+  <section class="blk" id="det">
+    <h2>الكميات خطوة بخطوة</h2>
+    <p class="muted">أكبر غلطة في العزل المائي إنك تحسب مساحة السطح بس. الوزرة والزوايا ومداخل الصرف هي اللي بتعزل فعلاً — وأكتر من ٧٠٪ من التسريبات بتبقى من التفاصيل مش من وسط السطح.</p>
+    <div class="panel" style="padding:6px 14px 14px">
+      <table class="dt" id="detTbl">
+        <thead><tr><th>البند</th><th>القيمة</th><th>من فين</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="blk" id="method">
+    <h2>إزاي بنحسب</h2>
+    <ol class="steps">
+      <li><b>مساحة الوزرة:</b> المحيط × ارتفاع الوزرة.</li>
+      <li><b>التفاصيل:</b> نسبة من مساحة السطح للزوايا والمواسير ومداخل الصرف.</li>
+      <li><b>مساحة العزل:</b> السطح + الوزرة + التفاصيل.</li>
+      <li><b>اللفائف:</b> مساحة العزل × (١ + نسبة التراكب)، لأن كل لفة بتتراكب مع اللي جنبها.</li>
+      <li><b>عدد اللفات:</b> مساحة اللفائف ÷ مساحة اللفة، مقرّب لفوق.</li>
+      <li><b>البرايمر:</b> مساحة العزل × معدل الفرد باللتر لكل متر مربع.</li>
+      <li><b>طبقة الحماية:</b> مساحة السطح × السماكة (بالمتر) = متر مكعب.</li>
+    </ol>
+  </section>
+
+  <section class="blk" id="faq">
+    <h2>أسئلة شائعة</h2>
+    <details><summary>ليه التراكب مهم للدرجة دي؟</summary><p>اللفائف بتتلزق فوق بعض بمسافة ١٠ سم على الأقل. لو ما حسبتش التراكب، هتلاقي نفسك ناقص لفة أو اتنين في آخر الشغل — وده بيوقف العمالة.</p></details>
+    <details><summary>الوزرة لازم تكون كام؟</summary><p>٢٥ سم على الأقل فوق سطح العزل النهائي في الأسطح، وفي الحمامات ٢٠ سم فوق البلاط. الوزرة هي اللي بتمنع الماء من الدخول من الحوائط.</p></details>
+    <details><summary>ليه طبقة حماية فوق العزل؟</summary><p>البيتومين بيتأثر بالشمس والحرارة، وطبقة خرسانية أو رملية بتحميه وبتقلل الحرارة. كمان بتحمي العزل من المشي والأدوات.</p></details>
+    <details><summary>البرايمر ضروري؟</summary><p>أيوه. البرايمر بيلزق العزل بالسطح وبيمنع الرطوبة من تحت. من غيره اللفائف بتفك مع الوقت.</p></details>
+    <details><summary>الحساب ده يشمل الخزان؟</summary><p>نفس الطريقة تنفع للخزانات بس بتراكب أعلى وتفاصيل زوايا مختلفة. اضبط المساحة والمحيط والتفاصيل على مقاس الخزان.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap finner">
+    <div>Eng Amer Karim — حاسبة العزل المائي · <a href="docs.html">التوثيق</a></div>
+    <div>
+      <a href="https://eng-amer-karim.vercel.app/">الموقع</a> ·
+      <a href="https://cv-amer.vercel.app/">السيرة الذاتية</a> ·
+      <a href="https://github.com/amerkarimhm">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+var LAT="0123456789";var AR="٠١٢٣٤٥٦٧٨٩";
+function ar(v,d){ if(v===null||v===undefined||isNaN(v)) return "—";
+  var s=Number(v).toFixed(d===undefined?1:d); var neg=s.charAt(0)==="-"; if(neg) s=s.slice(1);
+  var out=""; for(var i=0;i<s.length;i++){var c=s.charAt(i); var k=LAT.indexOf(c); out += (k>=0? AR.charAt(k) : (c==="."? "٫":c));}
+  return (neg?"−":"")+out; }
+function el(t,a){var e=document.createElementNS("http://www.w3.org/2000/svg",t); for(var k in a) e.setAttribute(k,a[k]); return e;}
+function $(id){return document.getElementById(id);}
+function num(id){var v=parseFloat($(id).value); return isNaN(v)?0:v;}
+function clampVal(id,dec){
+  var e=$(id); if(!e) return 0;
+  var v=parseFloat(e.value);
+  if(isNaN(v)) v=(e.defaultValue!==""?parseFloat(e.defaultValue):0)||0;
+  var mn=parseFloat(e.min), mx=parseFloat(e.max);
+  if(isFinite(mn)&&v<mn) v=mn;
+  if(isFinite(mx)&&v>mx) v=mx;
+  e.value=v;
+  var rid=id.replace(/N$/,""), r=$(rid);
+  if(r&&r!==e&&r.type==="range") r.value=v;
+  var vv=$(rid+"V"); if(vv) vv.textContent=ar(v,dec===undefined?1:dec);
+  return v;
+}
+
+function compute(){
+  var area=clampVal("areaN",0), per=clampVal("perN",0), up=clampVal("upN",2);
+  var det=clampVal("detN",0)/100, ov=clampVal("ovN",0)/100, roll=clampVal("rollN",0), pri=clampVal("priN",1);
+  var rollw=clampVal("rollwN",0), prot=clampVal("protN",0)/100;
+  var upArea=per*up;
+  var detArea=area*det;
+  var total=area+upArea+detArea;
+  var memA=total*(1+ov);
+  var rolls=Math.ceil(memA/roll);
+  var primer=total*pri;
+  var weight=rolls*rollw;
+  var protV=area*prot;
+  var o={area:area,per:per,up:up,det:det,ov:ov,roll:roll,pri:pri,rollw:rollw,prot:prot,
+    upArea:upArea,detArea:detArea,total:total,memA:memA,rolls:rolls,primer:primer,weight:weight,protV:protV};
+  window.__azlma=o;
+
+  $("oA").innerHTML=ar(total,1)+'<span class="u"> م²</span>';
+  $("oAm").innerHTML=ar(memA,1)+'<span class="u"> م²</span>';
+  $("oRolls").innerHTML=ar(rolls,0)+'<span class="u"> لفة</span>';
+  $("oPri").innerHTML=ar(primer,1)+'<span class="u"> لتر</span>';
+  $("oW").innerHTML=ar(weight,0)+'<span class="u"> كجم</span>';
+  $("oUp").innerHTML=ar(upArea,1)+'<span class="u"> م²</span>';
+  $("oProt").innerHTML=ar(protV,2)+'<span class="u"> م³</span>';
+  var st=$("oState"), note=$("note");
+  var lowUp = up<0.2;
+  if(lowUp){
+    st.textContent="الوزرة قليلة"; st.style.color="#f0b429";
+    note.className="note warn";
+    note.textContent="ارتفاع الوزرة "+ar(up*100,0)+" سم أقل من ٢٠ سم — الوزرة القليلة بتخلي الماء يدخل من الحوائط. زوّدها ٢٥ سم على الأقل.";
+  } else {
+    st.textContent="سليم"; st.style.color="#8ff0b8";
+    note.className="note";
+    note.textContent="مساحة العزل "+ar(total,1)+" م² (سطح "+ar(area,0)+" + وزرة "+ar(upArea,1)+" + تفاصيل "+ar(detArea,1)+"). اللفائف "+ar(memA,1)+" م² بتراكب "+ar(ov*100,0)+"٪ → "+ar(rolls,0)+" لفة وزنها "+ar(weight,0)+" كجم، وبرايمر "+ar(primer,1)+" لتر.";
+  }
+  $("sbadge").className="sbadge"+(lowUp?" warn":"");
+  $("sbadge").textContent=ar(total,1)+" م² · "+ar(rolls,0)+" لفة";
+  drawScene(o);
+  drawTable(o);
+}
+
+var gBuild2=$("gBuild2"), gLayers=$("gLayers"), gDims=$("gDims"), gLabels=$("gLabels");
+function drawScene(o){
+  gBuild2.textContent=""; gLayers.textContent=""; gDims.textContent=""; gLabels.textContent="";
+  var x0=70, x1=380, slabY=170, slabH=54;
+  /* slab */
+  gBuild2.appendChild(el("rect",{x:x0,y:slabY,width:x1-x0,height:slabH,fill:"#31434f",stroke:"#5b7484","stroke-width":"1.4"}));
+  for(var i=0;i<5;i++){
+    gBuild2.appendChild(el("line",{x1:x0+14+i*58,y1:slabY+8,x2:x0+14+i*58,y2:slabY+slabH-8,stroke:"#26343d","stroke-width":"6"}));
+  }
+  /* layers on top: primer, membrane, protection */
+  gLayers.appendChild(el("rect",{x:x0,y:slabY-6,width:x1-x0,height:6,fill:"#7a5a2a",opacity:".9"}));
+  var mem=el("rect",{x:x0,y:slabY-12,width:x1-x0,height:6,fill:"#1b1b1b",stroke:"#4a4a4a","stroke-width":".8"});
+  mem.setAttribute("class","lay"); gLayers.appendChild(mem);
+  gLayers.appendChild(el("rect",{x:x0,y:slabY-20,width:x1-x0,height:8,fill:"#8fa3b0",opacity:".55"}));
+  /* upstand at both ends */
+  gLayers.appendChild(el("rect",{x:x0-10,y:slabY-58,width:10,height:52,fill:"#1b1b1b",stroke:"#4a4a4a","stroke-width":".8"}));
+  gLayers.appendChild(el("rect",{x:x1,y:slabY-58,width:10,height:52,fill:"#1b1b1b",stroke:"#4a4a4a","stroke-width":".8"}));
+  gBuild2.appendChild(el("rect",{x:x0-34,y:slabY-58,width:24,height:52,fill:"#31434f",stroke:"#5b7484","stroke-width":"1.2"}));
+  gBuild2.appendChild(el("rect",{x:x1+10,y:slabY-58,width:24,height:52,fill:"#31434f",stroke:"#5b7484","stroke-width":"1.2"}));
+  /* dims */
+  var dwY=slabY-80;
+  gDims.appendChild(el("line",{x1:x0-10,y1:dwY,x2:x1+10,y2:dwY,stroke:"#f0b429","stroke-width":"1"}));
+  gDims.appendChild(el("line",{x1:x0-10,y1:dwY-4,x2:x0-10,y2:dwY+4,stroke:"#f0b429","stroke-width":"1"}));
+  gDims.appendChild(el("line",{x1:x1+10,y1:dwY-4,x2:x1+10,y2:dwY+4,stroke:"#f0b429","stroke-width":"1"}));
+  function lab(x,y,txt,fill,size,anchor,rot){
+    var t=el("text",{x:x,y:y,fill:fill||"#8fa3b0","font-size":size||"10","text-anchor":anchor||"middle"});
+    if(rot) t.setAttribute("transform","rotate(-90 "+x+" "+y+")");
+    t.textContent=txt; gLabels.appendChild(t); return t;
+  }
+  lab(225, dwY-8, ar(o.area,0)+" م² سطح · "+ar(o.total,1)+" م² عزل","#ffd08a","11");
+  lab(225, slabY+slabH+22, ar(o.rolls,0)+" لفة · "+ar(o.weight,0)+" كجم · برايمر "+ar(o.primer,1)+" لتر","#dbe9f1","10.5");
+  lab(x0-48, slabY-30, ar(o.up*100,0)+" سم","#9fc7ff","9.5","middle",true);
+  lab(225, slabY-32, "وزرة","#dbe9f1","9.5");
+}
+
+function drawTable(o){
+  var tb=$("detTbl").querySelector("tbody"); tb.textContent="";
+  var rows=[
+    ["مساحة السطح", ar(o.area,1)+" م²", "المساحة الأفقية"],
+    ["مساحة الوزرة", ar(o.upArea,2)+" م²", ar(o.per,1)+" × "+ar(o.up,2)],
+    ["التفاصيل", ar(o.detArea,2)+" م²", ar(o.area,1)+" × "+ar(o.det*100,0)+"٪"],
+    ["مساحة العزل الكلية", ar(o.total,2)+" م²", "سطح + وزرة + تفاصيل"],
+    ["نسبة التراكب", ar(o.ov*100,0)+"٪", "تراكب اللفائف"],
+    ["مساحة اللفائف", ar(o.memA,2)+" م²", ar(o.total,2)+" × "+ar(1+o.ov,2)],
+    ["عدد اللفات", ar(o.rolls,0)+" لفة", ar(o.memA,2)+" ÷ "+ar(o.roll,0)+" (تقريب لفوق)"],
+    ["وزن اللفات", ar(o.weight,0)+" كجم", ar(o.rolls,0)+" × "+ar(o.rollw,0)],
+    ["البرايمر", ar(o.primer,1)+" لتر", ar(o.total,2)+" × "+ar(o.pri,2)],
+    ["طبقة الحماية", ar(o.protV,2)+" م³", ar(o.area,1)+" × "+ar(o.prot,3)]
+  ];
+  rows.forEach(function(r){
+    var tr=document.createElement("tr");
+    tr.innerHTML="<td>"+r[0]+"</td><td><b>"+r[1]+"</b></td><td class='muted'>"+r[2]+"</td>";
+    tb.appendChild(tr);
+  });
+}
+
+var snd=false, actx=null;
+function beep(f,dur,vol){ if(!snd) return;
+  try{ if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+    var o=actx.createOscillator(), g=actx.createGain(); o.type="sine"; o.frequency.value=f; g.gain.value=vol||0.05;
+    o.connect(g); g.connect(actx.destination); o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime+(dur||0.09));
+    o.stop(actx.currentTime+(dur||0.09)); }catch(e){} }
+
+function pair(rid,nid,vid,dec,pct){
+  var r=$(rid), n=$(nid), v=$(vid);
+  function set(val){
+    val=Math.max(parseFloat(r.min), Math.min(parseFloat(r.max), val));
+    r.value=val; n.value=val; if(v) v.textContent=ar(val,dec)+(pct?"٪":"");
+    compute();
+  }
+  r.addEventListener("input",function(){ set(parseFloat(r.value)); });
+  n.addEventListener("input",function(){ set(parseFloat(n.value)||0); });
+}
+pair("area","areaN","areaV",0); pair("per","perN","perV",0); pair("up","upN","upV",2);
+pair("det","detN","detV",0,true); pair("ov","ovN","ovV",0,true); pair("roll","rollN","rollV",0);
+pair("pri","priN","priV",2); pair("rollw","rollwN","rollwV",0); pair("prot","protN","protV",1);
+
+var PRESETS={
+  bath:{area:6,per:10,up:0.2,det:15,ov:15,roll:10,pri:0.2,rollw:40,prot:3},
+  roof:{area:100,per:40,up:0.25,det:10,ov:10,roll:10,pri:0.2,rollw:40,prot:5},
+  bigroof:{area:200,per:60,up:0.3,det:10,ov:10,roll:10,pri:0.2,rollw:40,prot:5},
+  tank:{area:50,per:30,up:0.4,det:15,ov:15,roll:10,pri:0.25,rollw:40,prot:4}
+};
+Array.prototype.forEach.call(document.querySelectorAll("#presets button"),function(b){
+  b.addEventListener("click",function(){
+    var p=PRESETS[b.getAttribute("data-p")]; if(!p) return;
+    Array.prototype.forEach.call(document.querySelectorAll("#presets button"),function(x){x.classList.remove("on");});
+    b.classList.add("on");
+    Object.keys(p).forEach(function(k){
+      $(k).value=p[k]; $(k+"N").value=p[k];
+      var v=$(k+"V"); if(v) v.textContent=ar(p[k],(k==="up"||k==="pri")?2:(k==="prot"?1:0))+(k==="det"||k==="ov"?"٪":"");
+    });
+    compute(); beep(620,.1,.05);
+  });
+});
+$("sndBtn").addEventListener("click",function(){
+  snd=!snd; this.setAttribute("aria-pressed", snd?"true":"false");
+  this.textContent=snd?"الصوت: مفتوح":"الصوت: مقفول"; if(snd) beep(440,.1,.05);
+});
+document.querySelectorAll("#presets button")[0].classList.add("on");
+compute();
+})();
+</script>
+</body>
+</html>
